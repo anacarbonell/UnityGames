@@ -1,0 +1,46 @@
+Recursos del ARPG (actividades 5.3 y 5.4)
+Programación y motores de videojuegos · IES Poeta Paco Mollá · curso 26-27
+
+USO: estos recursos solo pueden utilizarse en proyectos educativos de este
+módulo, y esos proyectos no deben publicarse.
+
+graficos/
+  character_walk.png   el personaje andando (piezas de 16 x 32)
+  character_swing_sword.png
+                       el personaje con la espada (piezas de 32 x 32)
+  character_pot_lift.png
+                       el personaje cogiendo y lanzando el jarrón (piezas de
+                       16 x 32, 3 por fila; actividad 5.4)
+  character_pot_walk.png
+                       el personaje andando con el jarrón (piezas de 16 x 32,
+                       4 por fila; actividad 5.4)
+  tilesheet.png        suelo, paredes y objetos (piezas de 16 x 16)
+  doors.png            puertas (piezas de 32 x 32): arriba, cerradas; abajo,
+                       abiertas; en cada fila, la de arriba, la de abajo, la
+                       de la izquierda y la de la derecha
+  switches.png         el interruptor, apagado y encendido (piezas de 16 x 18)
+  entities.png         enemigos (piezas de 16 x 16; cada enemigo ocupa un
+                       bloque de 3 x 4 piezas, con una dirección en cada
+                       fila; actividad 5.4)
+  HealthBar.png        barra de vida de 10 corazones (actividad 5.4; no es
+                       pixel art de 16 píxeles por unidad)
+  heart.png            corazón (16 x 16), para la mecánica adicional del
+                       corazón: recortado de objects.png de «Zelda-like
+                       tilesets and sprites», de ArMM1998, licencia CC0,
+                       https://opengameart.org/content/zelda-like-tilesets-and-sprites
+  background.png       fondo de la pantalla de título
+  brazier.png          brasero animado (8 piezas de 16 x 16, 0,1 s cada una),
+                       para la mecánica adicional de la luz: «16x16 Torch», de
+                       Julie Damsgaard (Spring Spring), licencia CC0,
+                       https://opengameart.org/content/16x16-torch
+
+fuentes/
+  zelda.otf            "The Wild Breath of Zelda" (ver zelda-Information.txt)
+  GothicPixels.ttf
+
+sonidos/
+  efectos (espada, puertas, interruptor, jarrón, golpes, fantasma...) y
+  dos músicas: horror_theme.mp3 (título) y hunted_ambient.mp3 (mazmorra)
+  fire-crackle.ogg     crepitar de los braseros (en bucle): «Fireplace Sound
+                       loop», de PagDev, licencia CC0,
+                       https://opengameart.org/content/fireplace-sound-loop
