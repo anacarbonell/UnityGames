@@ -8,9 +8,23 @@ public class TargetTracker : MonoBehaviour
     [SerializeField]
     private bool horizontalMovement = true;
 
+    [SerializeField]
+    private GameObject leftBarrier;
+
+    [SerializeField]
+    private GameObject bottomBarrier;
+
     void Start()
     {
         transform.position = target.position;
+        if (horizontalMovement)
+        {
+            bottomBarrier.SetActive(false);
+        }
+        else
+        {
+            leftBarrier.SetActive(false);
+        }
     }
 
     void FixedUpdate()
