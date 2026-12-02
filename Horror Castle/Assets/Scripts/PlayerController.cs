@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum PlayerState
+{
+    Moving,
+    Attacking,
+}
+
 public class PlayerController : MonoBehaviour
 {
     [SerializeField]
@@ -9,13 +15,18 @@ public class PlayerController : MonoBehaviour
     static readonly int FacingXParam = Animator.StringToHash("FacingX");
     static readonly int FacingYParam = Animator.StringToHash("FacingY");
     static readonly int MovingParam = Animator.StringToHash("Moving");
+    static readonly int AttackParam = Animator.StringToHash("Attack");
 
     private Rigidbody2D rb;
     private Animator animator;
     private InputAction moveAction;
+    private InputAction attackAction;
+
+    private PlayerState state = PlayerState.Moving;
 
     private Vector2 direction;
     private Vector2 facing;
+    private bool requestAttack;
 
     void Awake()
     {
@@ -26,13 +37,44 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         moveAction = InputSystem.actions.FindAction("Move");
+        attackAction = InputSystem.actions.FindAction("Attack");
     }
 
     void Update()
     {
         direction = moveAction.ReadValue<Vector2>();
-        bool isMoving = !direction.Equals(Vector2.zero);
 
+        if (attackAction.WasPressedThisFrame())
+        {
+            requestAttack = true;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        switch (state)
+        {
+            case PlayerState.Moving:
+                UpdateMoving();
+                break;
+            case PlayerState.Attacking:
+                UpdateAttacking();
+                break;
+        }
+    }
+
+    private void UpdateMoving()
+    {
+        if (requestAttack)
+        {
+            requestAttack = false;
+            ChangeState(PlayerState.Attacking);
+            return;
+        }
+
+        rb.linearVelocity = direction * speed;
+
+        bool isMoving = !direction.Equals(Vector2.zero);
         if (isMoving)
         {
             facing = RoundToAxis(direction);
@@ -42,17 +84,35 @@ public class PlayerController : MonoBehaviour
         animator.SetBool(MovingParam, isMoving);
     }
 
-    void FixedUpdate()
+    private void UpdateAttacking()
     {
-        rb.linearVelocity = direction * speed;
+        if (requestAttack)
+        {
+            requestAttack = false;
+        }
     }
 
-    Vector2 RoundToAxis(Vector2 value)
+    private void ChangeState(PlayerState newState)
+    {
+        state = newState;
+        if (state == PlayerState.Attacking)
+        {
+            rb.linearVelocity = Vector2.zero;
+            animator.SetTrigger(AttackParam);
+        }
+    }
+
+    private Vector2 RoundToAxis(Vector2 value)
     {
         if (Mathf.Abs(value.x) > Mathf.Abs(value.y))
         {
             return new Vector2(value.x > 0 ? 1 : -1, 0);
         }
         return new Vector2(0, value.y > 0 ? 1 : -1);
+    }
+
+    public void EndAttack()
+    {
+        ChangeState(PlayerState.Moving);
     }
 }
