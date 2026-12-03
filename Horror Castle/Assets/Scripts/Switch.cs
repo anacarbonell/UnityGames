@@ -8,6 +8,9 @@ public class Switch : MonoBehaviour
     [SerializeField]
     private Sprite[] sprites = new Sprite[2];
 
+    [SerializeField]
+    private GameObject hall;
+
     private SpriteRenderer spriteRenderer;
     private AudioSource audioSource;
 
@@ -30,6 +33,7 @@ public class Switch : MonoBehaviour
             {
                 door.ToggleDoor(isOn);
             }
+            hall.SetActive(isOn);
         }
     }
 }

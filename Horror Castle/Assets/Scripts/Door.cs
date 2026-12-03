@@ -22,7 +22,7 @@ public class Door : MonoBehaviour
     {
         isOpen = open;
         boxCollider.enabled = !isOpen;
-        spriteRenderer.sortingOrder = isOpen ? 1 : -1;
+        spriteRenderer.sortingOrder = isOpen ? 2 : -1;
         spriteRenderer.sprite = sprites[isOpen ? 1 : 0];
         audioSource.Play();
     }
