@@ -3,10 +3,10 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField]
-    private float speed = 3f;
+    private float speed = 1.5f;
 
     [SerializeField]
-    private float changePeriod = 2f;
+    private float changePeriod = 4f;
 
     static readonly Vector2[] Directions =
     {

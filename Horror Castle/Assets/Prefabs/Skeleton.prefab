@@ -194,8 +194,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd652828e6f337f2b69fca190a6c490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  speed: 3
-  changePeriod: 2
+  speed: 1.5
+  changePeriod: 4
 --- !u!82 &9028863078624384972
 AudioSource:
   m_ObjectHideFlags: 0
