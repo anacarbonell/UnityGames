@@ -18,9 +18,12 @@ public class Enemy : MonoBehaviour
 
     static readonly int FacingXParam = Animator.StringToHash("FacingX");
     static readonly int FacingYParam = Animator.StringToHash("FacingY");
+    static readonly int DieParam = Animator.StringToHash("Die");
 
     private Rigidbody2D rb;
     private Animator animator;
+    private AudioSource audioSource;
+    private Collider2D collider2d;
 
     private Vector2 direction;
 
@@ -28,6 +31,8 @@ public class Enemy : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
+        collider2d = GetComponent<Collider2D>();
     }
 
     void Start()
@@ -45,5 +50,22 @@ public class Enemy : MonoBehaviour
         direction = Directions[Random.Range(0, Directions.Length)];
         animator.SetFloat(FacingXParam, direction.x);
         animator.SetFloat(FacingYParam, direction.y);
+    }
+
+    public void Die()
+    {
+        Destroy(gameObject);
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Weapon"))
+        {
+            CancelInvoke();
+            collider2d.enabled = false;
+            direction = Vector2.zero;
+            animator.SetTrigger(DieParam);
+            audioSource.Play();
+        }
     }
 }
