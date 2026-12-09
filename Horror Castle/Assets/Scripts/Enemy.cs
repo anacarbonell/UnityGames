@@ -8,6 +8,9 @@ public class Enemy : MonoBehaviour
     [SerializeField]
     private float changePeriod = 4f;
 
+    [SerializeField]
+    private float damage = 0.5f;
+
     static readonly Vector2[] Directions =
     {
         Vector2.up,
@@ -47,9 +50,7 @@ public class Enemy : MonoBehaviour
 
     private void ChangeDirection()
     {
-        direction = Directions[Random.Range(0, Directions.Length)];
-        animator.SetFloat(FacingXParam, direction.x);
-        animator.SetFloat(FacingYParam, direction.y);
+        SetDirection(Directions[Random.Range(0, Directions.Length)]);
     }
 
     public void Die()
@@ -67,5 +68,21 @@ public class Enemy : MonoBehaviour
             animator.SetTrigger(DieParam);
             audioSource.Play();
         }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            collision.gameObject.GetComponent<Health>().TakeDamage(damage);
+        }
+        SetDirection(-direction);
+    }
+
+    private void SetDirection(Vector2 newDirection)
+    {
+        direction = newDirection;
+        animator.SetFloat(FacingXParam, direction.x);
+        animator.SetFloat(FacingYParam, direction.y);
     }
 }
