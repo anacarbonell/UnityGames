@@ -13,7 +13,7 @@ public class Healthbar : MonoBehaviour
     private Image healthbarCurrent;
 
     [SerializeField]
-    private int heartsInImage;
+    private int heartsInImage = 10;
 
     void Start()
     {

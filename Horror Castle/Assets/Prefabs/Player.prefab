@@ -621,3 +621,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50347f387552ae71ebb24005ec491130, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Healt
+  startingHealth: 3
+  hurtClip: {fileID: 0}
+  invulnerabilityTime: 1.5
+  flashes: 5
