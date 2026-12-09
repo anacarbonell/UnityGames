@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6540611458430792780}
   - component: {fileID: 2110498765795182312}
   - component: {fileID: 8069756256185495208}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Switch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -255,3 +255,4 @@ MonoBehaviour:
   sprites:
   - {fileID: -1015527863, guid: e1617a45dc3ab5ce0a52621dfa25d45f, type: 3}
   - {fileID: -515168151182347517, guid: e1617a45dc3ab5ce0a52621dfa25d45f, type: 3}
+  hall: {fileID: 0}

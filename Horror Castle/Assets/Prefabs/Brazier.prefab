@@ -113,7 +113,7 @@ GameObject:
   - component: {fileID: 9142855741163503683}
   - component: {fileID: 1117645167267891430}
   - component: {fileID: 154642307860072765}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Brazier
   m_TagString: Untagged
   m_Icon: {fileID: 0}

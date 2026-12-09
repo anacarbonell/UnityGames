@@ -12,6 +12,21 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private float speed = 3f;
 
+    [SerializeField]
+    private float pickRadius = 1f;
+
+    [SerializeField]
+    private LayerMask pickableLayer;
+
+    [SerializeField]
+    private LayerMask obstaclesLayer;
+
+    [SerializeField]
+    private LayerMask enemiesLayer;
+
+    [SerializeField]
+    private Transform itemHolder;
+
     static readonly int FacingXParam = Animator.StringToHash("FacingX");
     static readonly int FacingYParam = Animator.StringToHash("FacingY");
     static readonly int MovingParam = Animator.StringToHash("Moving");
@@ -22,12 +37,17 @@ public class PlayerController : MonoBehaviour
     private AudioSource audioSource;
     private InputAction moveAction;
     private InputAction attackAction;
+    private InputAction interactAction;
 
     private PlayerState state = PlayerState.Moving;
+
+    const int PotLayer = 1;
 
     private Vector2 direction;
     private Vector2 facing;
     private bool requestAttack;
+    private bool requestInteraction;
+    private Pot heldPot;
 
     void Awake()
     {
@@ -40,6 +60,7 @@ public class PlayerController : MonoBehaviour
     {
         moveAction = InputSystem.actions.FindAction("Move");
         attackAction = InputSystem.actions.FindAction("Attack");
+        interactAction = InputSystem.actions.FindAction("Interact");
         ChangeState(state);
     }
 
@@ -50,6 +71,11 @@ public class PlayerController : MonoBehaviour
         if (attackAction.WasPressedThisFrame())
         {
             requestAttack = true;
+        }
+
+        if (interactAction.WasPerformedThisFrame())
+        {
+            requestInteraction = true;
         }
     }
 
@@ -68,6 +94,20 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateMoving()
     {
+        if (requestInteraction)
+        {
+            requestInteraction = false;
+            if (heldPot == null)
+            {
+                TryPickUp();
+            }
+            else
+            {
+                DropPot();
+            }
+            return;
+        }
+
         if (requestAttack)
         {
             requestAttack = false;
@@ -118,5 +158,47 @@ public class PlayerController : MonoBehaviour
     public void EndAttack()
     {
         ChangeState(PlayerState.Moving);
+    }
+
+    private void TryPickUp()
+    {
+        Collider2D hit = Physics2D.OverlapCircle(rb.position, pickRadius, pickableLayer);
+        if (hit != null)
+        {
+            heldPot = hit.GetComponent<Pot>();
+            heldPot.PickUp(itemHolder);
+            SetCarrying(true);
+        }
+    }
+
+    private void DropPot()
+    {
+        Collider2D potCollider = heldPot.gameObject.GetComponent<Collider2D>();
+        RaycastHit2D hit = Physics2D.BoxCast(
+            rb.position + potCollider.offset,
+            potCollider.bounds.size * 0.8f,
+            0,
+            facing,
+            1f,
+            pickableLayer | obstaclesLayer | enemiesLayer
+        );
+        if (hit.normal.Equals(Vector2.zero))
+        {
+            heldPot.Drop(rb.position + facing + potCollider.offset);
+            heldPot = null;
+            SetCarrying(false);
+        }
+    }
+
+    private void SetCarrying(bool carrying)
+    {
+        animator.SetLayerWeight(PotLayer, carrying ? 1 : 0);
+        foreach (Transform child in transform)
+        {
+            if (child.CompareTag("Weapon"))
+            {
+                child.gameObject.SetActive(!carrying);
+            }
+        }
     }
 }

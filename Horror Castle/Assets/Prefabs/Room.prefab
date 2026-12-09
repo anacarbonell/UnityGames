@@ -1689,7 +1689,7 @@ GameObject:
   - component: {fileID: 8734907786894397091}
   - component: {fileID: 5957075318599288859}
   - component: {fileID: 386699454173889604}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2637,6 +2637,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BottomDoor
       objectReference: {fileID: 0}
+    - target: {fileID: 652630412173398365, guid: b20025a96cca8695fbc7d60bf229647f, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4987494036303928832, guid: b20025a96cca8695fbc7d60bf229647f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2765,6 +2769,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TopDoor
       objectReference: {fileID: 0}
+    - target: {fileID: 4021812728410195866, guid: c0f4e487113fa52b89b6082cfefe51ed, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4192115537700045777, guid: c0f4e487113fa52b89b6082cfefe51ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2827,6 +2835,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LeftDoor
       objectReference: {fileID: 0}
+    - target: {fileID: 2713558376118927946, guid: 3ee3d68f1cc1bb177881dfb9d4b89131, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8056806413433239170, guid: 3ee3d68f1cc1bb177881dfb9d4b89131, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9
@@ -2888,6 +2900,10 @@ PrefabInstance:
     - target: {fileID: 3889816495976608836, guid: c7b1e949f10030c80b07117b5b5b8f6b, type: 3}
       propertyPath: m_Name
       value: RightDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 3889816495976608836, guid: c7b1e949f10030c80b07117b5b5b8f6b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5539631579180184700, guid: c7b1e949f10030c80b07117b5b5b8f6b, type: 3}
       propertyPath: m_LocalPosition.x
