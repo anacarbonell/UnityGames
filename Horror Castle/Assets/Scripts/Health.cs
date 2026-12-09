@@ -40,10 +40,6 @@ public class Health : MonoBehaviour
         audioSource.PlayOneShot(hurtClip);
         CurrentHealth = Mathf.Clamp(CurrentHealth - damage, 0f, MaxHealth);
         StartCoroutine(Invulnerability());
-        if (CurrentHealth == 0)
-        {
-            SceneManager.LoadScene(0);
-        }
     }
 
     private IEnumerator Invulnerability()
