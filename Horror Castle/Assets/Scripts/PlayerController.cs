@@ -31,6 +31,7 @@ public class PlayerController : MonoBehaviour
     static readonly int FacingYParam = Animator.StringToHash("FacingY");
     static readonly int MovingParam = Animator.StringToHash("Moving");
     static readonly int AttackParam = Animator.StringToHash("Attack");
+    static readonly int InteractParam = Animator.StringToHash("Interact");
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -48,6 +49,8 @@ public class PlayerController : MonoBehaviour
     private bool requestAttack;
     private bool requestInteraction;
     private Pot heldPot;
+    private bool carrying = false;
+    private Vector2 potOffset;
 
     void Awake()
     {
@@ -103,7 +106,7 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                DropPot();
+                TryDropPot();
             }
             return;
         }
@@ -159,7 +162,7 @@ public class PlayerController : MonoBehaviour
     public void EndAttack()
     {
         ChangeState(PlayerState.Moving);
-        SetCarrying(false);
+        carrying = false;
     }
 
     private void TryPickUp()
@@ -168,12 +171,17 @@ public class PlayerController : MonoBehaviour
         if (hit != null)
         {
             heldPot = hit.GetComponent<Pot>();
-            heldPot.PickUp(itemHolder);
-            SetCarrying(true);
+            animator.SetTrigger(InteractParam);
+            carrying = true;
         }
     }
 
-    private void DropPot()
+    public void PickUp()
+    {
+        heldPot.PickUp(itemHolder);
+    }
+
+    private void TryDropPot()
     {
         Collider2D potCollider = heldPot.gameObject.GetComponent<Collider2D>();
         RaycastHit2D hit = Physics2D.BoxCast(
@@ -186,13 +194,19 @@ public class PlayerController : MonoBehaviour
         );
         if (hit.normal.Equals(Vector2.zero))
         {
-            heldPot.Drop(rb.position + facing + potCollider.offset);
-            heldPot = null;
-            SetCarrying(false);
+            potOffset = potCollider.offset;
+            animator.SetTrigger(InteractParam);
+            carrying = false;
         }
     }
 
-    private void SetCarrying(bool carrying)
+    public void DropPot()
+    {
+        heldPot.Drop(rb.position + facing + potOffset);
+        heldPot = null;
+    }
+
+    public void SetCarrying()
     {
         animator.SetLayerWeight(PotLayer, carrying ? 1 : 0);
         foreach (Transform child in transform)
@@ -206,7 +220,14 @@ public class PlayerController : MonoBehaviour
 
     public void ReleasePot()
     {
-        heldPot.Throw(facing, rb.position);
-        heldPot = null;
+        if (state == PlayerState.Attacking)
+        {
+            heldPot.Throw(facing, rb.position);
+            heldPot = null;
+        }
+        else
+        {
+            DropPot();
+        }
     }
 }
