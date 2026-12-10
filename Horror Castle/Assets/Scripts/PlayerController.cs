@@ -142,7 +142,8 @@ public class PlayerController : MonoBehaviour
         {
             rb.linearVelocity = Vector2.zero;
             animator.SetTrigger(AttackParam);
-            audioSource.Play();
+            if (heldPot == null)
+                audioSource.Play();
         }
     }
 
@@ -158,6 +159,7 @@ public class PlayerController : MonoBehaviour
     public void EndAttack()
     {
         ChangeState(PlayerState.Moving);
+        SetCarrying(false);
     }
 
     private void TryPickUp()
@@ -200,5 +202,11 @@ public class PlayerController : MonoBehaviour
                 child.gameObject.SetActive(!carrying);
             }
         }
+    }
+
+    public void ReleasePot()
+    {
+        heldPot.Throw(facing, rb.position);
+        heldPot = null;
     }
 }

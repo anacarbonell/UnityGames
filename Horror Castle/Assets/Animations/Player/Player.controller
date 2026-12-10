@@ -55,7 +55,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack
-  m_Speed: -1
+  m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: -4586834529416849662}
@@ -133,7 +133,7 @@ BlendTree:
   m_Name: LiftPot
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: c4c448f919cd19336a4f8ac4a5ccc491, type: 2}
+    m_Motion: {fileID: 7400000, guid: 531259244e790f3779be86b35a008016, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: -1}
     m_TimeScale: 1
@@ -141,7 +141,7 @@ BlendTree:
     m_DirectBlendParameter: FacingX
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 3d8f796055d53a22080768912cd8aff2, type: 2}
+    m_Motion: {fileID: 7400000, guid: 367ff8f41bed2fc45a3f95a827308943, type: 2}
     m_Threshold: 0.33333334
     m_Position: {x: -1, y: 0}
     m_TimeScale: 1
@@ -149,7 +149,7 @@ BlendTree:
     m_DirectBlendParameter: FacingX
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 5db43b7a188faa2edbe4153a564f2c1f, type: 2}
+    m_Motion: {fileID: 7400000, guid: cfdbf8351f310d659a7206aa6127cff5, type: 2}
     m_Threshold: 0.6666667
     m_Position: {x: 1, y: 0}
     m_TimeScale: 1
@@ -157,7 +157,7 @@ BlendTree:
     m_DirectBlendParameter: FacingX
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 6bd76ad80d75cc1a3ab011e853d0bffc, type: 2}
+    m_Motion: {fileID: 7400000, guid: 5438ae682924d8e4c81a57a0541f4383, type: 2}
     m_Threshold: 1
     m_Position: {x: 0, y: 1}
     m_TimeScale: 1
