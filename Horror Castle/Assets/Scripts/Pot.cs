@@ -18,6 +18,9 @@ public class Pot : MonoBehaviour
     [SerializeField]
     private float duration = 1;
 
+    [SerializeField]
+    private GameObject heartPrefab;
+
     private Rigidbody2D rb;
     private Collider2D collider2d;
     private AudioSource audioSource;
@@ -90,6 +93,7 @@ public class Pot : MonoBehaviour
         spriteRenderer.transform.localPosition = Vector2.zero;
         spriteRenderer.sortingOrder = -1;
         audioSource.Play();
+        Invoke(nameof(DropHeart), audioSource.clip.length);
         Destroy(gameObject, audioSource.clip.length);
     }
 
@@ -99,5 +103,12 @@ public class Pot : MonoBehaviour
         {
             crashed = true;
         }
+    }
+
+    private void DropHeart()
+    {
+        float random = Random.Range(0f, 1f);
+        if (random > 0.4)
+            Instantiate(heartPrefab, transform.position, Quaternion.identity);
     }
 }

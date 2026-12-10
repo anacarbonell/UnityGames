@@ -208,6 +208,7 @@ MonoBehaviour:
   crashedPot: {fileID: -919809087, guid: efdb6399ed02248a39b19a843c0eee7d, type: 3}
   distance: 5
   duration: 1
+  heartPrefab: {fileID: 5064700909732512834, guid: ac772709b37b741e0900edbe958152f3, type: 3}
 --- !u!82 &7714159715670080324
 AudioSource:
   m_ObjectHideFlags: 0

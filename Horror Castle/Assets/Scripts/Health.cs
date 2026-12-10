@@ -11,10 +11,16 @@ public class Health : MonoBehaviour
     private AudioClip hurtClip;
 
     [SerializeField]
+    private AudioClip pickupClip;
+
+    [SerializeField]
     private float invulnerabilityTime = 1.5f;
 
     [SerializeField]
     private int flashes = 5;
+
+    [SerializeField]
+    private float healAmount = 0.5f;
 
     private AudioSource audioSource;
     private SpriteRenderer spriteRenderer;
@@ -54,5 +60,20 @@ public class Health : MonoBehaviour
             yield return new WaitForSeconds(delay);
         }
         invulnerable = false;
+    }
+
+    private void Heal(float amount)
+    {
+        audioSource.PlayOneShot(pickupClip);
+        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 0f, MaxHealth);
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Heart"))
+        {
+            Heal(healAmount);
+            Destroy(collision.gameObject);
+        }
     }
 }

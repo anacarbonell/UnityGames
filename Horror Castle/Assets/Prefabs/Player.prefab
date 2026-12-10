@@ -666,5 +666,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Healt
   startingHealth: 3
   hurtClip: {fileID: 8300000, guid: fdcaee66397b4adf093acd6473bfc7e3, type: 3}
+  pickupClip: {fileID: 8300000, guid: 4bc4acb943163b65b898df73da874986, type: 3}
   invulnerabilityTime: 1.5
   flashes: 5
+  healAmount: 0.5
