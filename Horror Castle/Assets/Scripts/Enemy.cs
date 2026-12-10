@@ -11,6 +11,15 @@ public class Enemy : MonoBehaviour
     [SerializeField]
     private float damage = 0.5f;
 
+    [SerializeField]
+    private AudioClip ghostClip;
+
+    [SerializeField]
+    private float soundMaxPeriod = 7f;
+
+    [SerializeField]
+    private float soundMinPeriod = 2f;
+
     static readonly Vector2[] Directions =
     {
         Vector2.up,
@@ -41,6 +50,9 @@ public class Enemy : MonoBehaviour
     void Start()
     {
         InvokeRepeating(nameof(ChangeDirection), 0f, changePeriod);
+
+        float soundPeriod = Random.Range(soundMinPeriod, soundMaxPeriod);
+        InvokeRepeating(nameof(MakeSound), soundPeriod, soundPeriod);
     }
 
     void FixedUpdate()
@@ -51,6 +63,11 @@ public class Enemy : MonoBehaviour
     private void ChangeDirection()
     {
         SetDirection(Directions[Random.Range(0, Directions.Length)]);
+    }
+
+    private void MakeSound()
+    {
+        audioSource.PlayOneShot(ghostClip);
     }
 
     public void Die()

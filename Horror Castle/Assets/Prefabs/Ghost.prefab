@@ -196,6 +196,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 1.5
   changePeriod: 4
+  damage: 0.5
+  ghostClip: {fileID: 8300000, guid: 7d12aee659fdfe227ad44088de1d7196, type: 3}
+  soundMaxPeriod: 7
+  soundMinPeriod: 2
 --- !u!82 &9028863078624384972
 AudioSource:
   m_ObjectHideFlags: 0
