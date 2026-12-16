@@ -1,0 +1,7 @@
+Isla del aprendiz de pirata · Actividad 3.1 de RVRA (IES Poeta Paco Mollá)
+
+Modelos y textura: Pirate Kit de Quaternius, con licencia CC0 (dominio público).
+https://quaternius.com/packs/piratekit.html
+
+Los materiales URP, el prefab Isla, los prefabs de las pruebas y el Animator
+Controller del capitán se han preparado para la actividad a partir de ese kit.
