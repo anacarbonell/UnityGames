@@ -60,6 +60,7 @@ public class CombinationLock : MonoBehaviour
         {
             entered = "";
             display.text = "ERROR";
+            gameManager.AddTime(10f);
         }
     }
 
