@@ -1,0 +1,26 @@
+Sonidos de la actividad 3.1 · La isla del aprendiz de pirata.
+
+Efectos y ambiente: licencia CC0 (dominio público). Se pueden usar sin pedir
+permiso ni citar a nadie, aunque se agradece. Están recortados y con el
+volumen ajustado.
+
+- Canon.ogg    = «Cannon Shot», de qubodup (Freesound):
+                 https://freesound.org/people/qubodup/sounds/187767/
+- Botella.ogg  = «smashing glass.wav», de mgamabile (Freesound):
+                 https://freesound.org/s/440773/
+- Daga.ogg     = «Whoosh #1», de Kinoton (Freesound):
+                 https://freesound.org/s/427823/
+- Cofre.ogg    = «Opening Antique Trunk», de OverlookHotelRecords (Freesound):
+                 https://freesound.org/s/271378/
+- Tecla.ogg    = click_001.ogg de «Interface Sounds», de Kenney:
+                 https://kenney.nl/assets/interface-sounds
+- Ambiente.ogg = «Sea Waves with Tern Calls», de Joseph Sardin (BigSoundBank),
+                 preparado para sonar en bucle:
+                 https://bigsoundbank.com/sea-waves-and-seagulls-s0267.html
+
+Música: licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Si la usas en tu juego, tienes que citarla, por ejemplo en los créditos.
+
+- Musica.ogg   = «Pirate tavern loop», ©2017 Emma Andersson (Emma_MA),
+                 OpenGameArt: https://opengameart.org/node/167459
+                 Convertida de WAV a OGG y con el volumen ajustado.

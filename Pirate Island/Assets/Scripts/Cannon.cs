@@ -15,6 +15,13 @@ public class Cannon : MonoBehaviour
     [SerializeField]
     private float delay = 1f;
 
+    private AudioSource audioSource;
+
+    void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
     public void Fire()
     {
         StartCoroutine(FireAfterDelay());
@@ -23,6 +30,7 @@ public class Cannon : MonoBehaviour
     private IEnumerator FireAfterDelay()
     {
         yield return new WaitForSeconds(delay);
+        audioSource.Play();
         cannonBall.SetActive(false);
         barricade.SetActive(false);
         nextZone.SetActive(true);

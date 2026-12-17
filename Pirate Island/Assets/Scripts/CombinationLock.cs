@@ -18,6 +18,13 @@ public class CombinationLock : MonoBehaviour
     private string code;
     private string entered = "";
 
+    private AudioSource audioSource;
+
+    void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
     void Start()
     {
         display.text = "";
@@ -25,6 +32,7 @@ public class CombinationLock : MonoBehaviour
 
     public void AddDigit(string digit)
     {
+        audioSource.Play();
         if (entered.Length < code.Length)
         {
             entered += digit;
@@ -34,12 +42,14 @@ public class CombinationLock : MonoBehaviour
 
     public void Clear()
     {
+        audioSource.Play();
         entered = "";
         display.text = "";
     }
 
     public void Check()
     {
+        audioSource.Play();
         if (entered.Equals(code))
         {
             openChest.SetActive(true);
