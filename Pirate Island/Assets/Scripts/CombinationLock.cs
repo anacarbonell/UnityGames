@@ -4,9 +4,6 @@ using UnityEngine;
 public class CombinationLock : MonoBehaviour
 {
     [SerializeField]
-    private string code = "742";
-
-    [SerializeField]
     private TMP_Text display;
 
     [SerializeField]
@@ -18,6 +15,7 @@ public class CombinationLock : MonoBehaviour
     [SerializeField]
     private GameManager gameManager;
 
+    private string code;
     private string entered = "";
 
     void Start()
@@ -53,5 +51,10 @@ public class CombinationLock : MonoBehaviour
             entered = "";
             display.text = "ERROR";
         }
+    }
+
+    public void SetCode(string code)
+    {
+        this.code = code;
     }
 }

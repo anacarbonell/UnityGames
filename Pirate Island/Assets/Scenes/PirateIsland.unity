@@ -2748,7 +2748,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c12ce5122ea5184cb8e1ac7ecd97768b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombinationLock
-  code: 742
   display: {fileID: 724756109}
   closedChest: {fileID: 457762856}
   openChest: {fileID: 483904841}
@@ -10038,6 +10037,7 @@ MonoBehaviour:
   - 4
   - 2
   nextZone: {fileID: 2135998244}
+  combinationLock: {fileID: 410096901}
 --- !u!1001 &1946105899
 PrefabInstance:
   m_ObjectHideFlags: 0
