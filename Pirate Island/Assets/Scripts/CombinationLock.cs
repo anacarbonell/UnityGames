@@ -1,0 +1,53 @@
+using TMPro;
+using UnityEngine;
+
+public class CombinationLock : MonoBehaviour
+{
+    [SerializeField]
+    private string code = "742";
+
+    [SerializeField]
+    private TMP_Text display;
+
+    [SerializeField]
+    private GameObject closedChest;
+
+    [SerializeField]
+    private GameObject openChest;
+
+    private string entered = "";
+
+    void Start()
+    {
+        display.text = "";
+    }
+
+    public void AddDigit(string digit)
+    {
+        if (entered.Length < code.Length)
+        {
+            entered += digit;
+            display.text = entered;
+        }
+    }
+
+    public void Clear()
+    {
+        entered = "";
+        display.text = "";
+    }
+
+    public void Check()
+    {
+        if (entered.Equals(code))
+        {
+            openChest.SetActive(true);
+            closedChest.SetActive(false);
+        }
+        else
+        {
+            entered = "";
+            display.text = "ERROR";
+        }
+    }
+}
