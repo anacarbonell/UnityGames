@@ -16,6 +16,9 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private TMP_Text endTimeText;
 
+    [SerializeField]
+    private Pirate pirate;
+
     private float elapsed = 0;
     private bool playing = false;
 
@@ -46,6 +49,7 @@ public class GameManager : MonoBehaviour
         playing = false;
         endPanel.SetActive(true);
         endTimeText.text = "You did it in " + Mathf.FloorToInt(elapsed).ToString() + " seconds!";
+        pirate.Celebrate();
     }
 
     public void Restart()
