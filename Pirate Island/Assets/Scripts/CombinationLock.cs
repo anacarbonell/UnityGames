@@ -15,6 +15,9 @@ public class CombinationLock : MonoBehaviour
     [SerializeField]
     private GameObject openChest;
 
+    [SerializeField]
+    private GameManager gameManager;
+
     private string entered = "";
 
     void Start()
@@ -43,6 +46,7 @@ public class CombinationLock : MonoBehaviour
         {
             openChest.SetActive(true);
             closedChest.SetActive(false);
+            gameManager.EndGame();
         }
         else
         {
